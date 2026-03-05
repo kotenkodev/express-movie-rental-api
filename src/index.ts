@@ -1,20 +1,25 @@
 import 'dotenv/config';
-import express, { Application, Request, Response } from 'express';
+import 'express-async-errors';
+import express, { Application } from 'express';
 import connectDB from './startup/db';
 import setupConfig from './startup/config';
 import setupLogging from './startup/logging';
+import routes from './routes';
+import error from './middleware/error';
 
 setupLogging();
 
 const app: Application = express();
 setupConfig(app);
+connectDB();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-connectDB();
+app.use(routes);
+app.use(error);
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
 });
