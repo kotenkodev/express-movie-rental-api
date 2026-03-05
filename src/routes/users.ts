@@ -1,7 +1,8 @@
 import bcrypt from 'bcrypt';
-import { Request, RequestHandler, Response, Router } from 'express';
+import { Request, Response, Router } from 'express';
 import _ from 'lodash';
 import auth from '../middleware/auth';
+import validate from '../middleware/validate';
 import { User, validateUser } from '../models/user';
 import type { UserInput } from '../models/user';
 
@@ -10,10 +11,6 @@ type AuthenticatedRequest = Request & {
     _id: string;
   };
 };
-
-const validate: (
-  validator: (body: UserInput) => { error?: unknown },
-) => RequestHandler = require('../middleware/validate');
 
 const router = Router();
 
