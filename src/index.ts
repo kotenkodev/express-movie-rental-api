@@ -1,12 +1,15 @@
-import express, { Application, Request, Response } from "express";
+import 'dotenv/config';
+import express, { Application, Request, Response } from 'express';
+import connectDB from './startup/db';
 
 const app: Application = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+connectDB();
+
 const PORT = 3000;
-
-app.get("/", (req: Request, res: Response) => {
-	res.send("Hello, TypeScript + Express!");
-});
-
 app.listen(PORT, () => {
-	console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
