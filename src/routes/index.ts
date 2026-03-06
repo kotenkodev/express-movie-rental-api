@@ -19,4 +19,7 @@ router.use('/genres', genresRouter);
 import customersRoute from './customers';
 router.use('/customers', customersRoute);
 
+import rentalsRoute from './rentals';
+router.use('/rentals', rentalsRoute);
+
 export default router;
