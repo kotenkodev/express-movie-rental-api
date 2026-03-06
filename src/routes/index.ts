@@ -10,4 +10,13 @@ router.use('/auth', authRouter);
 import usersRouter from './users';
 router.use('/users', usersRouter);
 
+import moviesRouter from './movies';
+router.use('/movies', moviesRouter);
+
+import genresRouter from './genres';
+router.use('/genres', genresRouter);
+
+import customersRoute from './customers';
+router.use('/customers', customersRoute);
+
 export default router;
