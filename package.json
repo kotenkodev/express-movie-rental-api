@@ -6,7 +6,8 @@
   "scripts": {
     "start": "ts-node src/index.ts",
     "dev": "nodemon",
-    "test": "jest --watch",
+    "test": "jest --runInBand --verbose",
+    "test:watch": "jest --watchAll --runInBand --verbose",
     "lint": "eslint 'src/**/*.{ts,js}'",
     "format": "prettier --write ."
   },

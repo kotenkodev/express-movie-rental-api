@@ -22,4 +22,7 @@ router.use('/customers', customersRoute);
 import rentalsRoute from './rentals';
 router.use('/rentals', rentalsRoute);
 
+import returnsRoute from './returns';
+router.use('/returns', returnsRoute);
+
 export default router;
